@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Candy Rush Deluxe - Match 3</title>
+  <meta name="description" content="High-end mobile friendly graphic match-3 candy crush style puzzle game with vibrant animations and procedural audio.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-container">
+    <!-- Header / HUD -->
+    <header class="game-header">
+      <div class="top-bar">
+        <div class="level-badge">
+          LEVEL <span id="level-number">1</span>
+        </div>
+        <div class="audio-controls">
+          <button id="btn-sound" class="icon-btn" title="Toggle Sound SFX">🔊</button>
+          <button id="btn-music" class="icon-btn" title="Toggle Ambient Music">🎵</button>
+        </div>
+      </div>
+
+      <div class="stats-card-row">
+        <div class="stat-card">
+          <div class="stat-label">MOVES</div>
+          <div id="moves-value" class="stat-value">20</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">SCORE</div>
+          <div id="score-value" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <!-- Star Progress Bar -->
+      <div class="progress-container">
+        <div id="progress-fill" class="progress-fill"></div>
+        <div class="star-indicators">
+          <span id="star-mark-1" class="star-mark">★</span>
+          <span id="star-mark-2" class="star-mark">★</span>
+          <span id="star-mark-3" class="star-mark">★</span>
+        </div>
+      </div>
+
+      <!-- Objectives Header -->
+      <div class="objectives-bar">
+        <span style="font-size: 1.1rem;">🎯</span>
+        <div id="objectives-hud" style="font-weight: 700; color: #fff;">
+          Target Score: 2,500
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Game Board Container -->
+    <div class="board-wrapper">
+      <div id="game-board"></div>
+      <canvas id="particle-canvas"></canvas>
+      <div id="banner-overlay" class="banner-overlay">NO MOVES - SHUFFLING!</div>
+    </div>
+
+    <!-- Boosters / Controls Footer -->
+    <footer class="game-footer">
+      <button id="btn-hammer" class="booster-btn" title="Smash any candy tile">
+        <span class="booster-icon">🔨</span>
+        <span class="booster-name">Hammer</span>
+      </button>
+      <button id="btn-shuffle" class="booster-btn" title="Shuffle entire board">
+        <span class="booster-icon">🔄</span>
+        <span class="booster-name">Shuffle</span>
+      </button>
+      <button id="btn-colorbomb" class="booster-btn" title="Spawn a Color Bomb">
+        <span class="booster-icon">🌈</span>
+        <span class="booster-name">Rainbow</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">SWEET VICTORY!</div>
+      <div id="modal-stars" class="modal-stars">
+        <span class="modal-star active">★</span>
+        <span class="modal-star active">★</span>
+        <span class="modal-star active">★</span>
+      </div>
+      <div class="modal-stats-list">
+        <div class="modal-stat-item">
+          <span>FINAL SCORE</span>
+          <span id="modal-score-final">0</span>
+        </div>
+        <div class="modal-stat-item">
+          <span>MOVES LEFT</span>
+          <span id="modal-moves-left">0</span>
+        </div>
+      </div>
+      <button id="btn-next-level" class="btn-primary">NEXT LEVEL ➔</button>
+    </div>
+  </div>
+
+  <!-- Defeat Modal -->
+  <div id="defeat-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title" style="background: linear-gradient(135deg, #ff3366, #ff7e1d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">OUT OF MOVES!</div>
+      <p style="margin: 12px 0; color: rgba(255,255,255,0.7); font-size: 0.95rem;">You ran out of moves before completing the level targets.</p>
+      <button id="btn-retry-level" class="btn-primary" style="background: linear-gradient(135deg, #ff4081, #7c4dff); color: #fff;">TRY AGAIN ↺</button>
+    </div>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
